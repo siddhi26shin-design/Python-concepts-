@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Report{% endblock %}
+{% block content %}
+<h1>Summary Report</h1>
+<p class="sub">Generated {{ rep.generated }}</p>
+<div class="grid">
+  <div class="stat"><b>{{ rep.lost_total }}</b><span>Lost reports ({{ rep.lost_open }} open)</span></div>
+  <div class="stat"><b>{{ rep.found_total }}</b><span>Found items ({{ rep.found_open }} open)</span></div>
+  <div class="stat"><b>{{ rep.claimed }}</b><span>Claimed</span></div>
+  <div class="stat"><b>{{ rep.possible_matches }}</b><span>Possible matches</span></div>
+</div>
+<div class="row">
+  <div class="card"><h3>Items by category</h3>
+    {% for c, n in rep.by_category %}<p>{{ c }} — <b>{{ n }}</b></p>{% else %}<p class="empty">No data.</p>{% endfor %}</div>
+  <div class="card"><h3>Top places items are lost</h3>
+    {% for c, n in rep.top_locations %}<p>{{ c }} — <b>{{ n }}</b></p>{% else %}<p class="empty">No data.</p>{% endfor %}</div>
+</div>
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Dashboard</h1>
+<p class="sub">Overview of lost and found records.</p>
+<div class="grid">
+  <div class="stat"><b>{{ rep.lost_open }}</b><span>Open lost reports</span></div>
+  <div class="stat"><b>{{ rep.found_open }}</b><span>Open found items</span></div>
+  <div class="stat"><b>{{ rep.possible_matches }}</b><span>Possible matches</span></div>
+  <div class="stat"><b>{{ rep.claimed }}</b><span>Claimed</span></div>
+</div>
+<div class="card">
+  <a class="btn" href="{{ url_for('add', kind='lost') }}">Report lost item</a>
+  <a class="btn teal" href="{{ url_for('add', kind='found') }}">Report found item</a>
+  <a class="btn" href="{{ url_for('matches') }}">View matches</a>
+</div>
+{% endblock %}

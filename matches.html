@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Possible matches{% endblock %}
+{% block content %}
+<h1>Possible Matches</h1>
+<p class="sub">Score = Category × 0.40 + Location × 0.35 + Keyword × 0.25. Scores of 0.60 or more are flagged for manual review.</p>
+<div class="card">
+{% if matches %}
+<table>
+  <tr><th>Score</th><th>Lost item</th><th>Found item</th><th>Status</th></tr>
+  {% for m in matches %}
+  <tr>
+    <td class="score">{{ '%.2f' % m.score }}</td>
+    <td><b>{{ m.lost.item_name }}</b><br><small>{{ m.lost.location }} · {{ m.lost.date }}</small></td>
+    <td><b>{{ m.found.item_name }}</b><br><small>{{ m.found.location }} · {{ m.found.date }}</small></td>
+    <td><span class="badge">Flagged for Review</span></td>
+  </tr>
+  {% endfor %}
+</table>
+{% else %}<p class="empty">No possible matches found.</p>{% endif %}
+</div>
+{% endblock %}

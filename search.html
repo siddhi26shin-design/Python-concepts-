@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Search{% endblock %}
+{% block content %}
+<h1>Search Records</h1>
+<p class="sub">Filter by keyword, category, location and date.</p>
+<div class="card">
+<form method="get">
+  <div class="row">
+    <div><label>Search in</label>
+      <select name="kind">
+        <option value="lost" {{ 'selected' if kind=='lost' }}>Lost items</option>
+        <option value="found" {{ 'selected' if kind=='found' }}>Found items</option>
+      </select></div>
+    <div><label>Keyword</label><input name="keyword" value="{{ q.get('keyword','') }}"></div>
+  </div>
+  <div class="row">
+    <div><label>Category</label>
+      <select name="category"><option value="">Any</option>
+        {% for c in categories %}<option {{ 'selected' if q.get('category')==c }}>{{ c }}</option>{% endfor %}
+      </select></div>
+    <div><label>Location</label><input name="location" value="{{ q.get('location','') }}"></div>
+  </div>
+  <div class="row">
+    <div><label>Date from</label><input type="date" name="date_from" value="{{ q.get('date_from','') }}"></div>
+    <div><label>Date to</label><input type="date" name="date_to" value="{{ q.get('date_to','') }}"></div>
+  </div>
+  <p><button class="btn" type="submit">Search</button></p>
+</form>
+</div>
+{% if results is not none %}
+<div class="card"><h3>{{ results|length }} result(s)</h3>
+{% with rows=results, actions=False %}{% include "_table.html" %}{% endwith %}</div>
+{% endif %}
+{% endblock %}

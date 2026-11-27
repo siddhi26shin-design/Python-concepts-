@@ -1,0 +1,22 @@
+{% if rows %}
+<table>
+  <tr><th>ID</th><th>Item</th><th>Category</th><th>Location</th><th>Date</th><th>Status</th>{% if actions %}<th></th>{% endif %}</tr>
+  {% for r in rows %}
+  <tr>
+    <td>{{ r.id }}</td>
+    <td><b>{{ r.item_name }}</b>{% if r.description %}<br><small>{{ r.description }}</small>{% endif %}
+        {% if r.contact %}<br><small>Contact: {{ r.contact }}</small>{% endif %}</td>
+    <td>{{ r.category }}</td><td>{{ r.location }}</td><td>{{ r.date }}</td>
+    <td><span class="badge {{ r.status }}">{{ r.status }}</span></td>
+    {% if actions %}
+    <td>
+      {% if r.status != 'Claimed' %}
+      <form class="inline" method="post" action="{{ url_for('claim', kind=kind, item_id=r.id) }}"><button class="btn small teal">Claim</button></form>
+      {% endif %}
+      <form class="inline" method="post" action="{{ url_for('delete', kind=kind, item_id=r.id) }}" onsubmit="return confirm('Delete this record?')"><button class="btn small danger">Delete</button></form>
+    </td>
+    {% endif %}
+  </tr>
+  {% endfor %}
+</table>
+{% else %}<p class="empty">No records found.</p>{% endif %}

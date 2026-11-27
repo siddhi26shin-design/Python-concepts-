@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Report {{ kind }} item{% endblock %}
+{% block content %}
+<h1>Report {{ kind.title() }} Item</h1>
+<p class="sub">Fields marked * are required.</p>
+<div class="card">
+<form method="post">
+  <label for="item_name">Item name *</label>
+  <input id="item_name" name="item_name" value="{{ form.item_name or '' }}" placeholder="e.g. Blue Dell Laptop Charger">
+  <div class="row">
+    <div><label for="category">Category *</label>
+      <select id="category" name="category">
+        <option value="">-- choose --</option>
+        {% for c in categories %}<option {{ 'selected' if form.category == c }}>{{ c }}</option>{% endfor %}
+      </select></div>
+    <div><label for="date">Date *</label><input id="date" type="date" name="date" value="{{ form.date or '' }}"></div>
+  </div>
+  <label for="location">Location *</label>
+  <input id="location" name="location" value="{{ form.location or '' }}" placeholder="e.g. Central Library - 2nd Floor">
+  <label for="description">Description (brand, colour, model...)</label>
+  <textarea id="description" name="description" rows="3">{{ form.description or '' }}</textarea>
+  <label for="contact">Contact (email / phone)</label>
+  <input id="contact" name="contact" value="{{ form.contact or '' }}">
+  <p><button class="btn" type="submit">Save</button> <a href="{{ url_for('list_items', kind=kind) }}">Cancel</a></p>
+</form>
+</div>
+{% endblock %}
